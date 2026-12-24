@@ -1,0 +1,204 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and default video generation preferences isolated to the owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name from Google Sign-In.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified user email address (PII, owner-only).",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional HTTPS avatar URL from Google Sign-In.",
+          "minLength": 0,
+          "maxLength": 1024
+        },
+        "defaultAspectRatio": {
+          "type": "string",
+          "description": "Preferred default video aspect ratio for AI chat generation.",
+          "enum": ["16:9", "9:16"]
+        },
+        "defaultResolution": {
+          "type": "string",
+          "description": "Preferred default video resolution for AI chat generation.",
+          "enum": ["720p", "1080p"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "email", "defaultAspectRatio", "defaultResolution", "createdAt", "updatedAt"]
+    },
+    "AiVideoRecord": {
+      "title": "AiVideoRecord",
+      "description": "Metadata for an AI video generation task owned by a user.",
+      "type": "object",
+      "properties": {
+        "taskId": {
+          "type": "string",
+          "description": "Kie.ai generation task ID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the user who owns this video record (immutable).",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "prompt": {
+          "type": "string",
+          "description": "User video generation prompt (immutable).",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "resolution": {
+          "type": "string",
+          "description": "Target resolution used for generation.",
+          "enum": ["720p", "1080p"]
+        },
+        "aspectRatio": {
+          "type": "string",
+          "description": "Target aspect ratio used for generation.",
+          "enum": ["16:9", "9:16"]
+        },
+        "status": {
+          "type": "string",
+          "description": "Current generation status; success and failed are terminal states.",
+          "enum": ["pending", "success", "failed"]
+        },
+        "videoUrl": {
+          "type": "string",
+          "description": "Optional HTTPS URL for the generated video file.",
+          "minLength": 0,
+          "maxLength": 1024
+        },
+        "error": {
+          "type": "string",
+          "description": "Optional error description when generation fails.",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when record was created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when record was last updated."
+        }
+      },
+      "required": ["taskId", "ownerId", "prompt", "resolution", "aspectRatio", "status", "createdAt", "updatedAt"]
+    },
+    "MotionProject": {
+      "title": "MotionProject",
+      "description": "Lightweight metadata summary of a user Motion Studio project (excludes binary/base64 media).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Motion project ID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the user who owns this project (immutable).",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Project title.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Optional short subtitle.",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "aspectRatio": {
+          "type": "string",
+          "description": "Canvas aspect ratio.",
+          "enum": ["16:9", "9:16", "1:1"]
+        },
+        "styleId": {
+          "type": "string",
+          "description": "Visual style preset identifier.",
+          "enum": ["cinema_noir", "warm_doc", "modern_tech", "editorial_minimal", "desert_amber"]
+        },
+        "audioMood": {
+          "type": "string",
+          "description": "Ambient audio mood identifier.",
+          "enum": ["cinematic", "calm", "uplifting", "minimal", "none"]
+        },
+        "sceneCount": {
+          "type": "integer",
+          "description": "Number of scenes in the project (1..40)."
+        },
+        "totalDurationSec": {
+          "type": "number",
+          "description": "Total duration in seconds (1..600)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when project metadata was created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when project metadata was last updated."
+        }
+      },
+      "required": ["id", "ownerId", "title", "subtitle", "aspectRatio", "styleId", "audioMood", "sceneCount", "totalDurationSec", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile document storing verified Google identity info and default video settings."
+    },
+    "/users/{userId}/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/AiVideoRecord" },
+      "description": "Owner-only subcollection of AI video generation metadata synced from the chat studio."
+    },
+    "/users/{userId}/motionProjects/{projectId}": {
+      "schema": { "$ref": "#/entities/MotionProject" },
+      "description": "Owner-only subcollection of lightweight Motion Studio project summaries."
+    }
+  }
+}

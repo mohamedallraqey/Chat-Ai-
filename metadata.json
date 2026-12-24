@@ -1,0 +1,6 @@
+{
+  "name": "إطار — منشئ الفيديو بالذكاء الاصطناعي",
+  "description": "استوديو عربي لإنشاء فيديوهات موشن جرافيك بالذكاء الاصطناعي مع تعليق صوتي وموسيقى خلفية وتنزيل مباشر على الجهاز.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
